@@ -2,7 +2,7 @@ _Using the servlet module SPI_
 
 ### ServletModule Extension SPI
 
-_New in Guice 3.0_
+_New in Salta 3.0_
 
 Sometimes you want to examine your Modules and/or Bindings to inspect which URLs are serving which servlets or filters.  This is useful for tests or to assert preconditions in your code.  The !ServletModule extension SPI, built on the [[core extension SPI|ExtensionSPI]], lets you do this the same way you would inspect a binding using the normal [[elements SPI|InspectingModules]].
 

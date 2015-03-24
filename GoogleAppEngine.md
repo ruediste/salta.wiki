@@ -1,9 +1,9 @@
-### Using Guice with Google App Engine
+### Using Salta with Google App Engine
 
-You can use Guice with to write modular applications for [Google App Engine](http://code.google.com/appengine/).
+You can use Salta with to write modular applications for [Google App Engine](http://code.google.com/appengine/).
 
 ### Supported Builds
-Google App Engine support requires Guice 2 (with or without AOP), plus the guice-servlet extension.
+Google App Engine support requires Salta 2 (with or without AOP), plus the guice-servlet extension.
 
 ### Setup
 
@@ -22,19 +22,19 @@ class MyServletModule extends ServletModule {
 ```
 
 ##### Injector Creation
-Construct your Guice injector in the `getInjector()` method of a class that extends GuiceServletContextListener. Be sure to include your application's servlet module in the list of modules.
+Construct your Salta injector in the `getInjector()` method of a class that extends SaltaServletContextListener. Be sure to include your application's servlet module in the list of modules.
 ```java
 package com.mycompany.myproject;
 
 import com.google.inject.servlet.ServletModule;
-import com.google.inject.servlet.GuiceServletContextListener;
-import com.google.inject.Guice;
+import com.google.inject.servlet.SaltaServletContextListener;
+import com.google.inject.Salta;
 import com.google.inject.Injector;
 
-public class MyGuiceServletContextListener extends GuiceServletContextListener {
+public class MySaltaServletContextListener extends SaltaServletContextListener {
 
   @Override protected Injector getInjector() {
-    return Guice.createInjector(
+    return Salta.createInjector(
         new MyServletModule(),
         new BusinessLogicModule());
   }
@@ -42,7 +42,7 @@ public class MyGuiceServletContextListener extends GuiceServletContextListener {
 ```
 
 ##### Web.xml Configuration
-You must register both the [[GuiceFilter|Servlets]] and your subclass of [GuiceServletContextListener](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/servlet/GuiceServletContextListener.html) in your application's `web.xml` file. All other servlets and filters may be configured in your servlet module.
+You must register both the [[SaltaFilter|Servlets]] and your subclass of [SaltaServletContextListener](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/servlet/SaltaServletContextListener.html) in your application's `web.xml` file. All other servlets and filters may be configured in your servlet module.
 ```xml
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <web-app 
@@ -54,7 +54,7 @@ You must register both the [[GuiceFilter|Servlets]] and your subclass of [GuiceS
   
  <filter>
     <filter-name>guiceFilter</filter-name>
-    <filter-class>com.google.inject.servlet.GuiceFilter</filter-class>
+    <filter-class>com.google.inject.servlet.SaltaFilter</filter-class>
   </filter>
 
   <filter-mapping>
@@ -63,13 +63,13 @@ You must register both the [[GuiceFilter|Servlets]] and your subclass of [GuiceS
   </filter-mapping>
 
   <listener>
-    <listener-class>com.mycompany.myproject.MyGuiceServletContextListener</listener-class>
+    <listener-class>com.mycompany.myproject.MySaltaServletContextListener</listener-class>
   </listener>
 </web-app>
 ```
 
 ##### WAR Layout
-Ensure the AOP alliance, Guice, and Guice servlet jars are in the `WEB-INF/lib` directory of your `.war` file (or `www` directory):
+Ensure the AOP alliance, Salta, and Salta servlet jars are in the `WEB-INF/lib` directory of your `.war` file (or `www` directory):
 ```xml
   www/
       WEB-INF/

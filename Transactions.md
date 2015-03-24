@@ -1,4 +1,4 @@
-_Transactions with Guice Persist_
+_Transactions with Salta Persist_
 
 ### Method-level @Transactional
 
@@ -9,7 +9,7 @@ By default, any method marked with `@Transactional` will have a transaction star
   public void myMethod() { ... }
 ```
 
-The only restriction is that these methods must be on objects that were created by Guice and they must not be `private`.
+The only restriction is that these methods must be on objects that were created by Salta and they must not be `private`.
 
 ### Responding to exceptions
 

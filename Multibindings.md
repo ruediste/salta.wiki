@@ -5,7 +5,7 @@ _Overview of Multibinder and MapBinder extensions_
 #### Using Multibindings to host Plugins
 Multibindings make it easy to support plugins in your application. Made popular by [IDEs](http://www.eclipseplugincentral.com) and [browsers](https://addons.mozilla.org/en-US/firefox/), this pattern exposes APIs for extending the behaviour of an application.
 
-Neither the plugin consumer nor the plugin author need write much setup code for extensible applications with Guice. Simply define an interface, bind implementations, and inject sets of implementations! Any module can create a new Multibinder to contribute bindings to a set of implementations.  To illustrate, we'll use plugins to summarize ugly URIs like `http://bit.ly/1mzgW1` into something readable on Twitter.
+Neither the plugin consumer nor the plugin author need write much setup code for extensible applications with Salta. Simply define an interface, bind implementations, and inject sets of implementations! Any module can create a new Multibinder to contribute bindings to a set of implementations.  To illustrate, we'll use plugins to summarize ugly URIs like `http://bit.ly/1mzgW1` into something readable on Twitter.
 
 First, we define an interface that plugin authors can implement. This is usually an interface that lends itself to several implementations. For this example, we would write a different implementation for each website that we could summarize.
 ```java
@@ -88,7 +88,7 @@ Finally we must register the plugins themselves. The simplest mechanism to do so
 ```java
 public class PrettyTweets {
   public static void main(String[] args) {
-    Injector injector = Guice.createInjector(
+    Injector injector = Salta.createInjector(
         new GoogleMapsPluginModule(),
         new BitlyPluginModule(),
         new FlickrPluginModule()
@@ -101,12 +101,12 @@ public class PrettyTweets {
 ```
 If it is infeasible to recompile each time the plugin set changes, the list of plugin modules can be loaded from a configuration file.
 
-Note that this mechanism cannot load or unload plugins while the system is running. If you need to hot-swap application components, investigate [[Guice's OSGi|OSGi]].
+Note that this mechanism cannot load or unload plugins while the system is running. If you need to hot-swap application components, investigate [[Salta's OSGi|OSGi]].
 
 #### Limitations
 When you use PrivateModules with multibindings, all of the elements must be bound in the same environment. You cannot create collections whose elements span private modules. Otherwise injector creation will fail.
 
-#### Inspecting Multibindings or MapBindings _(new in Guice 3.0)_
+#### Inspecting Multibindings or MapBindings _(new in Salta 3.0)_
 Sometimes you need to inspect the elements that make up a Multibinder or MapBinder.  For example, you may need a test that strips all elements of a MapBinder out of a series of modules.  You can visit a binding with a [MultibindingTargetVisitor](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/multibindings/MultibindingsTargetVisitor.html) to get details about Multibindings or MapBindings.  After you have an instance of a [MapBinderBinding](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/multibindings/MapBinderBinding.html) or a [MultibinderBinding](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/multibindings/MultibinderBinding.html) you can learn more.
 
 ```java

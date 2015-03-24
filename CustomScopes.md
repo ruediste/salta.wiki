@@ -8,7 +8,7 @@ Creating custom scopes is a multistep process:
   4. Triggering scope entry and exit
 
 #### Defining a scoping annotation
-The scoping annotation identifies your scope. You'll use it to annotate Guice-constructed types, `@Provides` methods, and in the `in()` clause of a bind statement. Copy-and-customize this code to define your scoping annotation:
+The scoping annotation identifies your scope. You'll use it to annotate Salta-constructed types, `@Provides` methods, and in the `in()` clause of a bind statement. Copy-and-customize this code to define your scoping annotation:
 ```java
 import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.ElementType.TYPE;
@@ -19,7 +19,7 @@ import java.lang.annotation.Target;
 @Target({ TYPE, METHOD }) @Retention(RUNTIME) @ScopeAnnotation
 public @interface BatchScoped {}
 ```
-**Tip:** If your scope represents a request or session (such as for SOAP requests), consider using the `RequestScoped` and `SessionScoped` annotations from Guice's servlet extension. Otherwise, you may import the wrong annotation by mistake. That problem can be quite frustrating to debug.
+**Tip:** If your scope represents a request or session (such as for SOAP requests), consider using the `RequestScoped` and `SessionScoped` annotations from Salta's servlet extension. Otherwise, you may import the wrong annotation by mistake. That problem can be quite frustrating to debug.
 
 #### Implementing Scope
 The scope interface ensures there's at most one type instance for each scope instance. `SimpleScope` is a decent starting point for a per-thread implementation. Copy this class into your project and tweak it to suit your needs.
@@ -148,7 +148,7 @@ public class BatchScopeModule extends AbstractModule {
   public void configure() {
     SimpleScope batchScope = new SimpleScope();
 
-    // tell Guice about the scope
+    // tell Salta about the scope
     bindScope(BatchScoped.class, batchScope);
 
     // make our scope instance injectable

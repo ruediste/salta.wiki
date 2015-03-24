@@ -29,29 +29,29 @@
   * Integration
     * Web and Servlets
       * [[Getting Started|Servlets]]
-      * [[Configuring Guice Servlet|ServletModule]]
+      * [[Configuring Salta Servlet|ServletModule]]
       * [[Advanced Topics|ServletRegexKeyMapping]]
       * [[Inspecting Servlet Bindings|ServletExtensionSPI]]
     * [[Google App Engine|GoogleAppEngine]]
     * Persistence
-      * [[Getting Started|GuicePersist]]
+      * [[Getting Started|SaltaPersist]]
       * [[Using JPA|JPA]]
       * [[Transactions and Units of Work|Transactions]]
-      * [[Multiple persistence modules|GuicePersistMultiModules]]
+      * [[Multiple persistence modules|SaltaPersistMultiModules]]
     * [[JSR-330|JSR330]]
     * [[OSGi|OSGi]]
     * [[Struts 2 Integration|Struts2Integration]]
     * [[Custom Injections|CustomInjections]]
     * [[Third Party Modules|3rdPartyModules]]
   * Extensions
-    * [[Extending Guice|ExtendingGuice]]
+    * [[Extending Salta|ExtendingSalta]]
     * [[Elements SPI|InspectingModules]]
     * [[Extensions SPI|ExtensionSPI]]
     * [[AssistedInject|AssistedInject]]
     * [[Multibindings|Multibindings]]
     * [[Custom Scopes|CustomScopes]]
     * [[Throwing Providers|ThrowingProviders]]
-    * [[Graphing Guice Applications|Grapher]]
+    * [[Graphing Salta Applications|Grapher]]
     * Testing Support
       * [[Bound Fields|BoundFields]]
   * Internals
@@ -62,11 +62,11 @@
     * [[Optional AOP|OptionalAOP]]
     * [[Spring Comparison|SpringComparison]]
   * Releases
-    * [[Guice 4.0 Beta|Guice40]]
-    * [[Guice 3.0|Guice30]]
-    * [[Guice 2.0|Guice20]]
-    * [[Guice 1.0|Guice10]]
+    * [[Salta 4.0 Beta|Salta40]]
+    * [[Salta 3.0|Salta30]]
+    * [[Salta 2.0|Salta20]]
+    * [[Salta 1.0|Salta10]]
   * Community
     * [[External Documentation|ExternalDocumentation]]
-    * [[Apps that use Guice|AppsThatUseGuice]]
-    * [[Discussions|GuiceDiscussions]]
+    * [[Apps that use Salta|AppsThatUseSalta]]
+    * [[Discussions|SaltaDiscussions]]

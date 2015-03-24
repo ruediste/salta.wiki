@@ -1,11 +1,11 @@
-_Using grapher to visualize Guice applications_
+_Using grapher to visualize Salta applications_
 ### Grapher
-When you've written a sophisticated application, Guice's rich introspection API can describe the object graph in detail. The built-in grapher extension exposes this data as an easily understandable visualization. It can show the bindings and dependencies from several classes in a complex application in a unified diagram.
+When you've written a sophisticated application, Salta's rich introspection API can describe the object graph in detail. The built-in grapher extension exposes this data as an easily understandable visualization. It can show the bindings and dependencies from several classes in a complex application in a unified diagram.
 
 #### Generating a .dot file
-Guice's grapher leans heavily on [GraphViz](http://www.graphviz.org/), an open source graph visualization package. It cleanly separates graph specification from visualization and layout. To produce a graph `.dot` file for an `Injector`, you can use the following code:
+Salta's grapher leans heavily on [GraphViz](http://www.graphviz.org/), an open source graph visualization package. It cleanly separates graph specification from visualization and layout. To produce a graph `.dot` file for an `Injector`, you can use the following code:
 
-#### For Guice 3.0 or earlier
+#### For Salta 3.0 or earlier
 ```java
 import com.google.inject.Injector;
 import com.google.inject.grapher.GrapherModule;
@@ -17,7 +17,7 @@ public class Grapher {
   private void graph(String filename, Injector demoInjector) throws IOException {
     PrintWriter out = new PrintWriter(new File(filename), "UTF-8");
 
-    Injector injector = Guice.createInjector(new GrapherModule(), new GraphvizModule());
+    Injector injector = Salta.createInjector(new GrapherModule(), new GraphvizModule());
     GraphvizRenderer renderer = injector.getInstance(GraphvizRenderer.class);
     renderer.setOut(out).setRankdir("TB");
 
@@ -38,7 +38,7 @@ public class Grapher {
   private void graph(String filename, Injector demoInjector) throws IOException {
     PrintWriter out = new PrintWriter(new File(filename), "UTF-8");
 
-    Injector injector = Guice.createInjector(new GraphvizModule());
+    Injector injector = Salta.createInjector(new GraphvizModule());
     GraphvizGrapher grapher = injector.getInstance(GraphvizGrapher.class);
     grapher.setOut(out);
     grapher.setRankdir("TB");

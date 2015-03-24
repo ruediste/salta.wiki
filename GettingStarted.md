@@ -1,10 +1,10 @@
-_How to start doing dependency injection with Guice._
+_How to start doing dependency injection with Salta._
 ### Getting Started
 With dependency injection, objects accept dependencies in their constructors. To construct an object, you first build its dependencies. But to build each dependency, you need _its_ dependencies, and so on. So when you build an object, you really need to build an *object graph*. 
 
-Building object graphs by hand is labour intensive, error prone, and makes testing difficult. Instead, Guice can build the object graph for you. But first, Guice needs to be configured to build the graph exactly as you want it. 
+Building object graphs by hand is labour intensive, error prone, and makes testing difficult. Instead, Salta can build the object graph for you. But first, Salta needs to be configured to build the graph exactly as you want it. 
 
-To illustrate, we'll start the `BillingService` class that accepts its dependent interfaces `CreditCardProcessor` and `TransactionLog` in its constructor. To make it explicit that the `BillingService` constructor is invoked by Guice, we add the `@Inject` annotation:
+To illustrate, we'll start the `BillingService` class that accepts its dependent interfaces `CreditCardProcessor` and `TransactionLog` in its constructor. To make it explicit that the `BillingService` constructor is invoked by Salta, we add the `@Inject` annotation:
 ```java
 class BillingService {
   private final CreditCardProcessor processor;
@@ -22,35 +22,35 @@ class BillingService {
   }
 }
 ```
-We want to build a `BillingService` using `PaypalCreditCardProcessor` and `DatabaseTransactionLog`. Guice uses *bindings* to map types to their implementations. A *module* is a collection of bindings specified using fluent, English-like method calls:
+We want to build a `BillingService` using `PaypalCreditCardProcessor` and `DatabaseTransactionLog`. Salta uses *bindings* to map types to their implementations. A *module* is a collection of bindings specified using fluent, English-like method calls:
 ```java
 public class BillingModule extends AbstractModule {
   @Override 
   protected void configure() {
 
      /*
-      * This tells Guice that whenever it sees a dependency on a TransactionLog,
+      * This tells Salta that whenever it sees a dependency on a TransactionLog,
       * it should satisfy the dependency using a DatabaseTransactionLog.
       */
     bind(TransactionLog.class).to(DatabaseTransactionLog.class);
 
      /*
-      * Similarly, this binding tells Guice that when CreditCardProcessor is used in
+      * Similarly, this binding tells Salta that when CreditCardProcessor is used in
       * a dependency, that should be satisfied with a PaypalCreditCardProcessor.
       */
     bind(CreditCardProcessor.class).to(PaypalCreditCardProcessor.class);
   }
 }
 ```
-The modules are the building blocks of an *injector*, which is Guice's object-graph builder. First we create the injector, and then we can use that to build the `BillingService`:
+The modules are the building blocks of an *injector*, which is Salta's object-graph builder. First we create the injector, and then we can use that to build the `BillingService`:
 ```java
  public static void main(String[] args) {
     /*
-     * Guice.createInjector() takes your Modules, and returns a new Injector
+     * Salta.createInjector() takes your Modules, and returns a new Injector
      * instance. Most applications will call this method exactly once, in their
      * main() method.
      */
-    Injector injector = Guice.createInjector(new BillingModule());
+    Injector injector = Salta.createInjector(new BillingModule());
 
     /*
      * Now that we've got the injector, we can build objects.
@@ -59,4 +59,4 @@ The modules are the building blocks of an *injector*, which is Guice's object-gr
     ...
   }
 ```
-By building the billingService, we've constructed a small object graph using Guice. The graph contains the billing service and its dependent credit card processor and transaction log.
+By building the billingService, we've constructed a small object graph using Salta. The graph contains the billing service and its dependent credit card processor and transaction log.

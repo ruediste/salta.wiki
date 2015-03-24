@@ -1,5 +1,5 @@
 ### Provider Bindings
-When your `@Provides` methods start to grow complex, you may consider moving them to a class of their own. The provider class implements Guice's `Provider` interface, which is a simple, general interface for supplying values:
+When your `@Provides` methods start to grow complex, you may consider moving them to a class of their own. The provider class implements Salta's `Provider` interface, which is a simple, general interface for supplying values:
 ```java
 public interface Provider<T> {
   T get();
@@ -34,4 +34,4 @@ public class BillingModule extends AbstractModule {
 If your providers are complex, be sure to test them!
 
 ### Throwing Exceptions
-Guice does not allow exceptions to be thrown from Providers.  The Provider interface does not allow for checked exception to be thrown.  RuntimeExceptions may be wrapped in a `ProvisionException` or `CreationException` and may prevent your `Injector` from being created.  If you need to throw an exception for some reason, you may want to use the [[ThrowingProviders extension|ThrowingProviders]].
+Salta does not allow exceptions to be thrown from Providers.  The Provider interface does not allow for checked exception to be thrown.  RuntimeExceptions may be wrapped in a `ProvisionException` or `CreationException` and may prevent your `Injector` from being created.  If you need to throw an exception for some reason, you may want to use the [[ThrowingProviders extension|ThrowingProviders]].

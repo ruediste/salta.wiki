@@ -2,7 +2,7 @@ _throwing providers extension tutorial_
 
 ### Throwing Providers
 
-Guice isn't very good at handling exceptions that occur during provision.
+Salta isn't very good at handling exceptions that occur during provision.
   * Implementers of Provider can only throw RuntimeExceptions.
   * Callers of Provider can't catch the exception they threw, because it may be wrapped in a ProvisionException.
   * Injecting an instance directly rather than a Provider can cause creation of the injected object to fail.
@@ -13,8 +13,8 @@ The ThrowingProviders extension offers an alternative to Providers that allow a 
   * Scopable
   * Standard binding DSL
 
-#### ThrowingProvider _(new in Guice 2.0)_
-Guice 2.0 offers the ThrowingProvider interface.  It is similar to Provider, but with a generic Exception type:
+#### ThrowingProvider _(new in Salta 2.0)_
+Salta 2.0 offers the ThrowingProvider interface.  It is similar to Provider, but with a generic Exception type:
 ```java
 public interface ThrowingProvider<T,E extends Exception> {
   T get() throws E;
@@ -25,8 +25,8 @@ For each application exception, create an interface that extends the ThrowingPro
 public interface FeedProvider<T> extends ThrowingProvider<T, FeedUnavailableException> { }
 ```
 
-#### CheckedProvider _(new in Guice 3.0)_
-Guice 3.0 offers the CheckedProvider interface.  It improves upon ThrowingProvider by allowing more than one exception type to be thrown:
+#### CheckedProvider _(new in Salta 3.0)_
+Salta 3.0 offers the CheckedProvider interface.  It improves upon ThrowingProvider by allowing more than one exception type to be thrown:
 ```java
 public interface CheckedProvider<T> {
   T get() throws Exception;
@@ -60,7 +60,7 @@ public static class FeedModule extends AbstractModule {
 }
 ```
 
-#### Using @CheckedProvides _(new in Guice 3.0)_
+#### Using @CheckedProvides _(new in Salta 3.0)_
 You can also bind checked providers use an @Provides-like syntax: @CheckedProvides.  This has all the benefits of [ProvidesMethods @Provides methods], and also allows you to specify exceptions.
 ```java
 public static class FeedModule extends AbstractModule {

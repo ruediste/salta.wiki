@@ -38,13 +38,13 @@ public class FooClient {
     ...
   }
 ```
-You may save some keystrokes by using Guice's built-in `@Named` binding annotation rather than creating your own.
+You may save some keystrokes by using Salta's built-in `@Named` binding annotation rather than creating your own.
 
 ##### How do I load configuration properties?
 Use [Names.bindProperties()](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/name/Names.html#bindProperties(com.google.inject.Binder,%20java.util.Properties)) to create bindings for each of the properties in a configuration file.
 
-##### How do I pass a parameter when creating an object via Guice?
-You can't directly pass a parameter into an injected value. But you can use Guice to create a `Factory`, and use that factory to create your object.
+##### How do I pass a parameter when creating an object via Salta?
+You can't directly pass a parameter into an injected value. But you can use Salta to create a `Factory`, and use that factory to create your object.
 ```java
 public class Thing {
   // note: no @Inject annotation here
@@ -93,7 +93,7 @@ class LegModule extends PrivateModule {
 ```
 ```java
   public static void main(String[] args) {
-    Injector injector = Guice.createInjector(
+    Injector injector = Salta.createInjector(
         new LegModule(Left.class) {
           @Override void bindFoot() {
             bind(Foot.class).toInstance(new Foot("leftie"));
@@ -109,7 +109,7 @@ class LegModule extends PrivateModule {
 See also [Alen Vrecko's more complete example](http://pastie.org/368348).
 
 ##### How can I inject an inner class?
-Guice doesn't support this.  However, you can inject a _nested_ class (sometimes called a "static inner class"):
+Salta doesn't support this.  However, you can inject a _nested_ class (sometimes called a "static inner class"):
 ```java
 class Outer {
   static class Nested {

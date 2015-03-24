@@ -1,10 +1,10 @@
-_an easier way to get Guice to build auto-wired factories._
+_an easier way to get Salta to build auto-wired factories._
 ### AssistedInject
 
-Factories are a well established pattern for creating value objects, model/domain objects (entities), or objects that combine parameterization and dependencies.  Factories can be brittle and contain a lot of boilerplate.  Guice can eliminate a lot of that boilerplate by auto-generating Factory implementations from simple interfaces.  This process is (possibly misleadingly) known as assisted injection.
+Factories are a well established pattern for creating value objects, model/domain objects (entities), or objects that combine parameterization and dependencies.  Factories can be brittle and contain a lot of boilerplate.  Salta can eliminate a lot of that boilerplate by auto-generating Factory implementations from simple interfaces.  This process is (possibly misleadingly) known as assisted injection.
 
 ##### Factories by Hand
-Sometimes a class gets some of its constructor parameters from the Guice Injector and others from the caller:
+Sometimes a class gets some of its constructor parameters from the Salta Injector and others from the caller:
 ```java
 public class RealPayment implements Payment {
   public RealPayment(
@@ -16,7 +16,7 @@ public class RealPayment implements Payment {
   ...
 }
 ```
-The standard solution to this problem is to write a factory that helps Guice build the objects:
+The standard solution to this problem is to write a factory that helps Salta build the objects:
 ```java
 public interface PaymentFactory {
   public Payment create(Date startDate, Money amount);
@@ -61,15 +61,15 @@ public class RealPayment implements Payment {
   ...
 }
 ```
-Then bind a `Provider<Factory>` in the Guice module:
-##### AssistedInject in Guice 2.0
+Then bind a `Provider<Factory>` in the Salta module:
+##### AssistedInject in Salta 2.0
 ```java
 bind(PaymentFactory.class).toProvider(
     FactoryProvider.newFactory(PaymentFactory.class, RealPayment.class));
 ```
 
-##### AssistedInject in Guice 3.0
-Guice 3.0 improves AssistedInject by offering the ability to allow different factory methods to return different types or different constructors from one type.  See the [FactoryModuleBuilder javadoc](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/assistedinject/FactoryModuleBuilder.html) for complete details.
+##### AssistedInject in Salta 3.0
+Salta 3.0 improves AssistedInject by offering the ability to allow different factory methods to return different types or different constructors from one type.  See the [FactoryModuleBuilder javadoc](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/assistedinject/FactoryModuleBuilder.html) for complete details.
 ```java
 install(new FactoryModuleBuilder()
      .implement(Payment.class, RealPayment.class)
@@ -85,7 +85,7 @@ With AssistedInject, it's easier to create classes that need extra arguments at 
   2. Create a factory interface with a `create()` method that takes only the assisted parameters. Make sure they're in the same order as in the constructor
   3. Bind that factory to a provider created by AssistedInject.
 
-##### Inspecting AssistedInject Bindings _(new in Guice 3.0)_
+##### Inspecting AssistedInject Bindings _(new in Salta 3.0)_
 
 Visiting an assisted inject binding is useful for tests or debugging.  AssistedInject uses the [[extensions SPI|ExtensionSPI]] to let you learn more about the factory binding.  You can visit bindings with an [AssistedInjectTargetVisitor](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/assistedinject/AssistedInjectTargetVisitor.html) to see details about the binding.
 

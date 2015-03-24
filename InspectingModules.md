@@ -3,7 +3,7 @@ _Inspecting what makes up a Module & examining Bindings_
 
 ### Elements SPI
 
-Guice provides a rich service provider interface (SPI) for all the elements that make up a module.  You can use this SPI to learn what bindings are in a module and even rewrite some of those bindings.  [Modules.override](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/util/Modules.html#override(com.google.inject.Module...)) is written entirely using this SPI.
+Salta provides a rich service provider interface (SPI) for all the elements that make up a module.  You can use this SPI to learn what bindings are in a module and even rewrite some of those bindings.  [Modules.override](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/util/Modules.html#override(com.google.inject.Module...)) is written entirely using this SPI.
 
 Examining Elements
 
@@ -51,4 +51,4 @@ Bindings can either be "Module bindings" or "Injector bindings".  Injector bindi
 
 #### Extensions
 
-Guice 3.0 adds the ability for extensions to write their own SPI.  See [[ExtensionSPI]] for details.
+Salta 3.0 adds the ability for extensions to write their own SPI.  See [[ExtensionSPI]] for details.

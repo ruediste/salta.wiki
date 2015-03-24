@@ -1,9 +1,9 @@
-_Bindings that are created automatically by Guice_
+_Bindings that are created automatically by Salta_
 ### Just-in-time Bindings
 When the injector needs an instance of a type, it needs a binding. The bindings in a modules are called *explicit bindings*, and the injector uses them whenever they're available. If a type is needed but there isn't an explicit binding, the injector will attempt to create a *Just-In-Time binding*. These are also known as JIT bindings and implicit bindings.
 
 ### Eligible Constructors
-Guice can create bindings for concrete types by using the type's *injectable constructor*. This is either a non-private, no-arguments constructor, or a constructor with the `@Inject` annotation:
+Salta can create bindings for concrete types by using the type's *injectable constructor*. This is either a non-private, no-arguments constructor, or a constructor with the `@Inject` annotation:
 ```java
 public class PayPalCreditCardProcessor implements CreditCardProcessor {
   private final String apiKey;
@@ -13,7 +13,7 @@ public class PayPalCreditCardProcessor implements CreditCardProcessor {
     this.apiKey = apiKey;
   }
 ```
-Guice will not construct nested classes unless they have the `static` modifier. Inner classes have an implicit reference to their enclosing class that cannot be injected.
+Salta will not construct nested classes unless they have the `static` modifier. Inner classes have an implicit reference to their enclosing class that cannot be injected.
 
 ### @ImplementedBy
 Annotate types tell the injector what their default implementation type is. The `@ImplementedBy` annotation acts like a *linked binding*, specifying the subtype to use when building a type.

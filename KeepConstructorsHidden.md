@@ -1,4 +1,4 @@
-### Keep constructors on Guice-instantiated classes as hidden as possible.
+### Keep constructors on Salta-instantiated classes as hidden as possible.
 Consider this simple interface:
 ```java
 public interface DataReader {
@@ -36,7 +36,7 @@ Similar to the old axiom, [Nothing good happens after midnight](http://www.googl
    * introduce tighter coupling within a codebase.
 
 
-Perhaps worst of all, any direct use of a constructor circumvents Guice's object instantiation.
+Perhaps worst of all, any direct use of a constructor circumvents Salta's object instantiation.
 
 As a correction, simply limit the visibility of both your implementation classes, and their constructors.  Typically package private is preferred for both, as this facilitates:
 

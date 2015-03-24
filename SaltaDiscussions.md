@@ -1,4 +1,4 @@
-_Links to Guice discussions_
+_Links to Salta discussions_
 
   * http://www.theserverside.com/news/thread.tss?thread_id=44593
   * http://www.oreillynet.com/onjava/blog/2007/03/the_next_spring_google_guice.html

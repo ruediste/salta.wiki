@@ -17,7 +17,7 @@ import static java.lang.annotation.ElementType.METHOD;
 public @interface PayPal {}
 ```
 You don't need to understand all of these meta-annotations, but if you're curious:
-  * `@BindingAnnotation` tells Guice that this is a binding annotation.  Guice will produce an error if ever multiple binding annotations apply to the same member.
+  * `@BindingAnnotation` tells Salta that this is a binding annotation.  Salta will produce an error if ever multiple binding annotations apply to the same member.
   * `@Target({FIELD, PARAMETER, METHOD})` is a courtesy to your users. It prevents `@PayPal` from being accidentally being applied where it serves no purpose.
   * `@Retention(RUNTIME)` makes the annotation available at runtime.
 
@@ -40,7 +40,7 @@ Lastly we create a binding that uses the annotation. This uses the optional `ann
 
 
 ### @Named
-Guice comes with a built-in binding annotation `@Named` that uses a string:
+Salta comes with a built-in binding annotation `@Named` that uses a string:
 ```java
 public class RealBillingService implements BillingService {
 
@@ -60,6 +60,6 @@ Since the compiler can't check the string, we recommend using `@Named` sparingly
 
 
 ### Binding Annotations with Attributes
-Guice supports binding annotations that have attribute values. In the rare case that you need such an annotation:
+Salta supports binding annotations that have attribute values. In the rare case that you need such an annotation:
   1. Create the annotation `@interface`.
   2. Create a class that implements the annotation interface. Follow the guidelines for `equals()` and `hashCode()` specified in the [Annotation Javadoc](http://java.sun.com/javase/6/docs/api/java/lang/annotation/Annotation.html). Pass an instance of this to the `annotatedWith()` binding clause.

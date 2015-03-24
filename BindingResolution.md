@@ -9,7 +9,7 @@ The injector's process of resolving an injection request depends on the bindings
   3. **Ask child injectors.** If any child injector already has this binding, give up. A blacklist of bindings from child injectors is kept so injectors don't need to maintain references to their child injectors.
   4. **Handle Provider injections.** If the type is `Provider<T>`, resolve `T` instead, using the same binding annotation, if it exists. 
   5. **Convert constants.** If there is a constant string bound with the same annotation, and a `TypeConverter` that supports this type, use the converted String.
-  6. **If the dependency has a binding annotation, give up.** Guice will not create default bindings for annotated dependencies.
+  6. **If the dependency has a binding annotation, give up.** Salta will not create default bindings for annotated dependencies.
   7. **If the dependency is an array or enum, give up.**
   8. **Handle TypeLiteral injections**. If the type is `TypeLiteral<T>`, inject that value, using context for the value of the type parameter.
   9. **Use resolution annotations.** If the dependency's type has `@ImplementedBy` or `@ProvidedBy`, lookup the binding for the referenced type and use that.

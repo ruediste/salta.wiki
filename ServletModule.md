@@ -1,22 +1,22 @@
-_Using Guice Servlet and Binding Language_
+_Using Salta Servlet and Binding Language_
 
 ### Installing a Servlet Module
 
-Once you have [[GuiceFilter|Servlets]] up and running, Guice Servlet is set up. However, you will need to install an instance of `ServletModule` in order to get real use out of Guice Servlet:
+Once you have [[SaltaFilter|Servlets]] up and running, Salta Servlet is set up. However, you will need to install an instance of `ServletModule` in order to get real use out of Salta Servlet:
 ```java
-   Guice.createInjector(new ServletModule());
+   Salta.createInjector(new ServletModule());
 ```
 
 This module sets up the request and session scopes, and provides a place to configure your filters and servlets from. While you are free to create the injector from any place of your choice, a logical place to do it in is a `ServletContextListener`. 
 
-A `ServletContextListener` is a Java servlet component that is triggered as soon as a web application is deployed, and before any requests begin to arrive. Guice Servlet provides a convenience utility that you can subclass in order to register your own `ServletContextListener`s:
+A `ServletContextListener` is a Java servlet component that is triggered as soon as a web application is deployed, and before any requests begin to arrive. Salta Servlet provides a convenience utility that you can subclass in order to register your own `ServletContextListener`s:
 
 ```java
-public class MyGuiceServletConfig extends GuiceServletContextListener {
+public class MySaltaServletConfig extends SaltaServletContextListener {
 
   @Override
   protected Injector getInjector() {
-    return Guice.createInjector(new ServletModule());
+    return Salta.createInjector(new ServletModule());
   }
 }
 ```
@@ -25,18 +25,18 @@ Next, add the following to `web.xml` so the servlet container triggers this clas
 
 ```xml
 <listener>
-  <listener-class>com.example.MyGuiceServletConfig</listener-class>
+  <listener-class>com.example.MySaltaServletConfig</listener-class>
 </listener>
 ```
 
-You can now use Guice Servlet as per your needs. Note that it is not necessary to use a `ServletContextListener` to use Guice Servlet, as long as you remember to install `ServletModule` when creating your injector.
+You can now use Salta Servlet as per your needs. Note that it is not necessary to use a `ServletContextListener` to use Salta Servlet, as long as you remember to install `ServletModule` when creating your injector.
 
 ### The Binding Language
 
-Think of the `ServletModule` as an in-code replacement for the `web.xml` deployment descriptor. Filters and servlets are configured here using normal Java method calls. Here is a typical example of registering a servlet when creating your Guice injector:
+Think of the `ServletModule` as an in-code replacement for the `web.xml` deployment descriptor. Filters and servlets are configured here using normal Java method calls. Here is a typical example of registering a servlet when creating your Salta injector:
 
 ```java
-   Guice.createInjector(..., new ServletModule() {
+   Salta.createInjector(..., new ServletModule() {
 
      @Override
      protected void configureServlets() {
@@ -60,12 +60,12 @@ You may also map Servlet Filters using a very similar syntax:
 This will route every incoming request through `MyFilter`, and then continue to any other matching filters before finally being dispatched to a servlet for processing.
 
 _Note: Every servlet (or filter) is required to be a `@Singleton`. If you cannot annotate the class directly, you must bind it using `bind(..).in(Singleton.class)`, separate to the `filter()` or `servlet()` rules. Mapping under any other scope is an error. This is to maintain consistency with the Servlet specification. 
-Guice Servlet does not support the deprecated `SingleThreadModel`._
+Salta Servlet does not support the deprecated `SingleThreadModel`._
 
 
 ### Available Injections
 
-Installing the servlet module automatically gives you access to several classes from the servlet framework. These are useful for working with the servlet programming model and are injectable in *any* Guice injected object by default, when you install the ServletModule:
+Installing the servlet module automatically gives you access to several classes from the servlet framework. These are useful for working with the servlet programming model and are injectable in *any* Salta injected object by default, when you install the ServletModule:
 
 ```java
 @RequestScoped
@@ -92,7 +92,7 @@ This must be a map of strings to arrays of strings because http allows multiple 
 You are free to register as many servlets and filters as you like this way. They will be compared and dispatched in the order in which the rules appear in your `ServletModule`:
 
 ```java
-   Guice.createInjector(..., new ServletModule() {
+   Salta.createInjector(..., new ServletModule() {
 
      @Override
      protected void configureServlets() {
@@ -117,7 +117,7 @@ And failing that, it will descend to the next servlet mapping:
        serve("/my/*").with(MyServlet.class);
 ```
  
-Since this rule matches, Guice Servlet will dispatch the request to `MyServlet` and stop the matching process. The same process is used when deciding the dispatch order of filters (that is, matched to their order of appearance in the binding list).
+Since this rule matches, Salta Servlet will dispatch the request to `MyServlet` and stop the matching process. The same process is used when deciding the dispatch order of filters (that is, matched to their order of appearance in the binding list).
 
 ### Varargs Mapping
 

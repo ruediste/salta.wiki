@@ -183,8 +183,8 @@ Unfortunately, now the clients of `BillingService` need to lookup its dependenci
   }
 ```
 
-### Dependency Injection with Guice
-The dependency injection pattern leads to code that's modular and testable, and Guice makes it easy to write. To use Guice in our billing example, we first need to tell it how to map our interfaces to their implementations. This configuration is done in a Guice module, which is any Java class that implements the `Module` interface:
+### Dependency Injection with Salta
+The dependency injection pattern leads to code that's modular and testable, and Salta makes it easy to write. To use Salta in our billing example, we first need to tell it how to map our interfaces to their implementations. This configuration is done in a Salta module, which is any Java class that implements the `Module` interface:
 ```java
 public class BillingModule extends AbstractModule {
   @Override 
@@ -195,7 +195,7 @@ public class BillingModule extends AbstractModule {
   }
 }
 ```
-We add `@Inject` to `RealBillingService`'s constructor, which directs Guice to use it. Guice will inspect the annotated constructor, and lookup values for each parameter.
+We add `@Inject` to `RealBillingService`'s constructor, which directs Salta to use it. Salta will inspect the annotated constructor, and lookup values for each parameter.
 ```java
 public class RealBillingService implements BillingService {
   private final CreditCardProcessor processor;
@@ -226,7 +226,7 @@ public class RealBillingService implements BillingService {
 Finally, we can put it all together. The `Injector` can be used to get an instance of any of the bound classes.
 ```java
   public static void main(String[] args) {
-    Injector injector = Guice.createInjector(new BillingModule());
+    Injector injector = Salta.createInjector(new BillingModule());
     BillingService billingService = injector.getInstance(BillingService.class);
     ...
   }

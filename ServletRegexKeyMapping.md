@@ -14,7 +14,7 @@ This will map any URI containing the text `"ajax"` in it to `MyAjaxServlet`. Suc
 
 ### Initialization Parameters
 
-Servlets (and filters) allow you to pass in string values using the `<init-param>` tag in web.xml. Guice Servlet supports this using a `Map<String, String>` of name/value pairs. For example, to initialize `MyServlet` with two parameters `coffee="Espresso"` and `site="google.com"` you could write:
+Servlets (and filters) allow you to pass in string values using the `<init-param>` tag in web.xml. Salta Servlet supports this using a `Map<String, String>` of name/value pairs. For example, to initialize `MyServlet` with two parameters `coffee="Espresso"` and `site="google.com"` you could write:
 ```java
   Map<String, String> params = new HashMap<String, String>();
   params.put("coffee", "Espresso");
@@ -28,7 +28,7 @@ And the `ServletConfig` object passed to `MyServlet` will contain the appropriat
 
 ### Binding Keys
 
-You can also bind keys rather than classes. This lets you hide implementations with package-local visbility and expose them using only a Guice module and an annotation:
+You can also bind keys rather than classes. This lets you hide implementations with package-local visbility and expose them using only a Salta module and an annotation:
 ```java
       filter("/*").through(Key.get(Filter.class, Fave.class));
 ```

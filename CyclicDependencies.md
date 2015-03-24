@@ -106,7 +106,7 @@ public class Clerk {
 While both Store and Clerk dependend on the CustomerLine, there's no cycle in the dependency graph (although you may want to make sure that the Store and Clerk both use the same CustomerLine instance). This also means that your Clerk will be able to sell cars when your shop has a big tent sale: just inject a different CustomerLine.
 
 ### Break the cycle with a Provider 
-[[Injecting a Guice provider|InjectingProviders]] will allow you to add a _seam_ in the dependency graph. The Clerk will still depend on the Store, but the Clerk doesn't look at the Store until he needs one.
+[[Injecting a Salta provider|InjectingProviders]] will allow you to add a _seam_ in the dependency graph. The Clerk will still depend on the Store, but the Clerk doesn't look at the Store until he needs one.
 ```java
 public class Clerk {
 	private final Provider<Store> shopProvider;
@@ -178,4 +178,4 @@ public class FooView {
 }
 ```
 
-Such situations also come up when attempting to use Guice to manifest business object models, which may have cycles that reflect different types of relationships.  [[AssistedInject]] is also quite good for such cases.
+Such situations also come up when attempting to use Salta to manifest business object models, which may have cycles that reflect different types of relationships.  [[AssistedInject]] is also quite good for such cases.
