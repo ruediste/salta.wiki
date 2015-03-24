@@ -2,7 +2,17 @@ _How to start doing dependency injection with Salta._
 ### Getting Started
 With dependency injection, objects accept dependencies in their constructors. To construct an object, you first build its dependencies. But to build each dependency, you need _its_ dependencies, and so on. So when you build an object, you really need to build an *object graph*. 
 
-Building object graphs by hand is labour intensive, error prone, and makes testing difficult. Instead, Salta can build the object graph for you. But first, Salta needs to be configured to build the graph exactly as you want it. 
+Building object graphs by hand is labour intensive, error prone, and makes testing difficult. Instead, Salta can build the object graph for you. But first, Salta needs to be configured to build the graph exactly as you want it.
+
+The very first step is to add Salta to your classpath. If you are using maven, add
+
+    <dependency>
+        <groupId>com.github.ruediste.salta</groupId>
+        <artifactId>salta-jsr330</artifactId>
+        <version>0.1</version>
+    </dependency>
+
+Otherwise, you can download it from TODO
 
 To illustrate, we'll start the `BillingService` class that accepts its dependent interfaces `CreditCardProcessor` and `TransactionLog` in its constructor. To make it explicit that the `BillingService` constructor is invoked by Salta, we add the `@Inject` annotation:
 ```java

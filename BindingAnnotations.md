@@ -17,7 +17,7 @@ import static java.lang.annotation.ElementType.METHOD;
 public @interface PayPal {}
 ```
 You don't need to understand all of these meta-annotations, but if you're curious:
-  * `@BindingAnnotation` tells Salta that this is a binding annotation.  Salta will produce an error if ever multiple binding annotations apply to the same member.
+  * `@Qualifier` tells Salta that this is a binding annotation.  Salta will produce an error if ever multiple binding annotations apply to the same member.
   * `@Target({FIELD, PARAMETER, METHOD})` is a courtesy to your users. It prevents `@PayPal` from being accidentally being applied where it serves no purpose.
   * `@Retention(RUNTIME)` makes the annotation available at runtime.
 
@@ -50,16 +50,16 @@ public class RealBillingService implements BillingService {
     ...
   }
 ```
-To bind a specific name, use `Names.named()` to create an instance to pass to `annotatedWith`:
+To bind a specific name, use `named()`:
 ```java
-    bind(CreditCardProcessor.class)
-        .annotatedWith(Names.named("Checkout"))
+    bind(CreditCardProcessor.class).named("Checkout")
         .to(CheckoutCreditCardProcessor.class);
 ```
 Since the compiler can't check the string, we recommend using `@Named` sparingly.
 
 
 ### Binding Annotations with Attributes
-Salta supports binding annotations that have attribute values. In the rare case that you need such an annotation:
-  1. Create the annotation `@interface`.
-  2. Create a class that implements the annotation interface. Follow the guidelines for `equals()` and `hashCode()` specified in the [Annotation Javadoc](http://java.sun.com/javase/6/docs/api/java/lang/annotation/Annotation.html). Pass an instance of this to the `annotatedWith()` binding clause.
+Salta supports binding annotations that have attribute values. In the rare case that you need such an annotation you start by creating the annotation `@interface`. To create a binding, you have three options:
+  1. Use a [[ProvidesMethod|ProvidesMethods]]
+  2. Use the AnnotationProxy to create an instance of the annotation and pass it to the `annotatedWith()` binding clause.
+  3. Create a class that implements the annotation interface. Follow the guidelines for `equals()` and `hashCode()` specified in the [Annotation Javadoc](http://java.sun.com/javase/6/docs/api/java/lang/annotation/Annotation.html). Pass an instance of this to the `annotatedWith()` binding clause.
