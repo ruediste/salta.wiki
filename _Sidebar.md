@@ -33,11 +33,6 @@
       * [[Advanced Topics|ServletRegexKeyMapping]]
       * [[Inspecting Servlet Bindings|ServletExtensionSPI]]
     * [[Google App Engine|GoogleAppEngine]]
-    * Persistence
-      * [[Getting Started|SaltaPersist]]
-      * [[Using JPA|JPA]]
-      * [[Transactions and Units of Work|Transactions]]
-      * [[Multiple persistence modules|SaltaPersistMultiModules]]
     * [[JSR-330|JSR330]]
     * [[OSGi|OSGi]]
     * [[Struts 2 Integration|Struts2Integration]]
@@ -61,11 +56,6 @@
     * [[Class Loading|ClassLoading]]
     * [[Optional AOP|OptionalAOP]]
     * [[Spring Comparison|SpringComparison]]
-  * Releases
-    * [[Salta 4.0 Beta|Salta40]]
-    * [[Salta 3.0|Salta30]]
-    * [[Salta 2.0|Salta20]]
-    * [[Salta 1.0|Salta10]]
   * Community
     * [[External Documentation|ExternalDocumentation]]
     * [[Apps that use Salta|AppsThatUseSalta]]
