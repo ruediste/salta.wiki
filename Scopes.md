@@ -1,5 +1,5 @@
 ### Scopes
-By default, Salta returns a new instance each time it supplies a value. This behaviour is configurable via *scopes*. Scopes allow you to reuse instances: for the lifetime of an application (`@Singleton`), a session (`@SessionScoped`), or a request (`@RequestScoped`). Salta includes a servlet extension that defines scopes for web apps. [[Custom scopes|CustomScopes]] can be written for other types of applications.
+By default, Salta returns a new instance each time it supplies a value. This behaviour is configurable via *scopes*. Scopes allow you to reuse instances. Salta contains only the `@Singleton` scope, which constructs a single instance for the lifetime of an application, and the default scope, which construct a new instance whenever an injection is performed. [[Custom scopes|CustomScopes]] can be written for other types of applications.
 
 
 ### Applying Scopes

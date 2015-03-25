@@ -3,7 +3,7 @@ _More bindings that you can use_
 Alongside explicit and [[just-in-time bindings|JustInTimeBindings]] additional bindings are automatically included in the injector. Only the injector can create these bindings and attempting to bind them yourself is an error. 
 
 ### Loggers
-Salta has a built-in binding for `java.util.logging.Logger`, intended to save some boilerplate. The binding automatically sets the logger's name to the name of the class into which the Logger is being injected..
+Salta has a built-in support for `java.util.logging.Logger`, intended to save some boilerplate. The binding automatically sets the logger's name to the name of the class into which the Logger is being injected. To enable it, invoke `binder().addLoggerConstructionRule()` once from your modules. Then you can inject logger like any other dependency:
 ```java
 @Singleton
 public class ConsoleTransactionLog implements TransactionLog {
@@ -28,8 +28,8 @@ In framework code, sometimes you don't know the type you need until runtime. In 
 ### Providers
 For every type Salta knows about, it can also inject a Provider of that type. [[Injecting Providers|InjectingProviders]] describes this in detail.
 
-### TypeLiterals
-Salta has complete type information for everything it injects. If you're injecting parameterized types, you can inject a `TypeLiteral<T>` to reflectively tell you the element type.
+### TypeTokens
+Salta has complete type information for everything it injects. If you're injecting parameterized types, you can inject a `TypeToken<T>` to reflectively tell you the element type.
 
 ### The Stage
 Salta supports a stage enum to differentiate between development and production runs.

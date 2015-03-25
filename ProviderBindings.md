@@ -34,4 +34,4 @@ public class BillingModule extends AbstractModule {
 If your providers are complex, be sure to test them!
 
 ### Throwing Exceptions
-Salta does not allow exceptions to be thrown from Providers.  The Provider interface does not allow for checked exception to be thrown.  RuntimeExceptions may be wrapped in a `ProvisionException` or `CreationException` and may prevent your `Injector` from being created.  If you need to throw an exception for some reason, you may want to use the [[ThrowingProviders extension|ThrowingProviders]].
+The Provider interface does not allow for checked exception to be thrown.  RuntimeExceptions are wrapped in a `SaltaException`.
