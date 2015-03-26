@@ -15,4 +15,3 @@ public class Person {
     this.phone = phone;
   }
 ```
-*Salta forbids null by default.* It will refuse to inject `null`, failing with a `ProvisionException` instead. If `null` is permissible by your class, you can annotate the field or parameter with `@Nullable`. Salta recognizes any `@Nullable` annotation, like [edu.umd.cs.findbugs.annotations.Nullable](http://findbugs.sourceforge.net/api/edu/umd/cs/findbugs/annotations/Nullable.html) or [javax.annotation.Nullable](http://code.google.com/p/jsr-305/source/browse/trunk/ri/src/main/java/javax/annotation/Nullable.java?r=24).

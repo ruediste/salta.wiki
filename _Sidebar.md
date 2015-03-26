@@ -26,29 +26,10 @@
     * [[Avoid conditional logic in modules|AvoidConditionalLogicInModules]]
     * [[Keep constructors as hidden as possible|KeepConstructorsHidden]]
   * [[Frequently Asked Questions|FrequentlyAskedQuestions]]
-  * Integration
-    * Web and Servlets
-      * [[Getting Started|Servlets]]
-      * [[Configuring Salta Servlet|ServletModule]]
-      * [[Advanced Topics|ServletRegexKeyMapping]]
-      * [[Inspecting Servlet Bindings|ServletExtensionSPI]]
-    * [[Google App Engine|GoogleAppEngine]]
-    * [[JSR-330|JSR330]]
-    * [[OSGi|OSGi]]
-    * [[Struts 2 Integration|Struts2Integration]]
-    * [[Custom Injections|CustomInjections]]
-    * [[Third Party Modules|3rdPartyModules]]
   * Extensions
     * [[Extending Salta|ExtendingSalta]]
-    * [[Elements SPI|InspectingModules]]
-    * [[Extensions SPI|ExtensionSPI]]
-    * [[AssistedInject|AssistedInject]]
-    * [[Multibindings|Multibindings]]
+    * [[Custom Injections|CustomInjections]]
     * [[Custom Scopes|CustomScopes]]
-    * [[Throwing Providers|ThrowingProviders]]
-    * [[Graphing Salta Applications|Grapher]]
-    * Testing Support
-      * [[Bound Fields|BoundFields]]
   * Internals
     * [[Bootstrap|Bootstrap]]
     * [[Binding Resolution|BindingResolution]]
@@ -59,4 +40,3 @@
   * Community
     * [[External Documentation|ExternalDocumentation]]
     * [[Apps that use Salta|AppsThatUseSalta]]
-    * [[Discussions|SaltaDiscussions]]

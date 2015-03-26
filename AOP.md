@@ -1,4 +1,7 @@
 _Intercepting methods with Salta_
+### WORK IN PROGRESS
+Salta has been designed to support AOP, but the API first has to be brushed and tested.
+
 ### Aspect Oriented Programming
 To compliment dependency injection, Salta supports *method interception*. This feature enables you to write code that is executed each time a _matching_ method is invoked. It's suited for cross cutting concerns ("aspects"), such as transactions, security and logging. Because interceptors divide a problem into aspects rather than objects, their use is called Aspect Oriented Programming (AOP).
 

@@ -68,46 +68,6 @@ public class Example {
 ```
 See [[AssistedInject]], which can be used to remove the factory boilerplate.
 
-<a name="RobotLegs"/>
-##### How do I build two similar but slightly different trees of objects?
-This is commonly called the "robot legs" problem: How to create a robot with a two `Leg` objects, the left one injected with a `LeftFoot`, and the right one with a `RightFoot`. But only one `Leg` class that's reused in both contexts.
-
-There's a [PrivateModules solution](http://docs.google.com/Doc?id=dhfm3hw2_51d2tmv6pc). It uses two separate private modules, a `@Left` one and an `@Right` one. Each has a binding for the unannotated `Foot.class` and `Leg.class`, and exposes a binding for the annotated `Leg.class`:
-```java
-class LegModule extends PrivateModule {
-  private final Class<? extends Annotation> annotation;
-
-  LegModule(Class<? extends Annotation> annotation) {
-    this.annotation = annotation;
-  }
-
-  @Override protected void configure() {
-    bind(Leg.class).annotatedWith(annotation).to(Leg.class);
-    expose(Leg.class).annotatedWith(annotation);
-
-    bindFoot();
-  }
-
-  abstract void bindFoot();
-}
-```
-```java
-  public static void main(String[] args) {
-    Injector injector = Salta.createInjector(
-        new LegModule(Left.class) {
-          @Override void bindFoot() {
-            bind(Foot.class).toInstance(new Foot("leftie"));
-          }
-        },
-        new LegModule(Right.class) {
-          @Override void bindFoot() {
-            bind(Foot.class).toInstance(new Foot("righty"));
-          }
-        });
-  }
-```
-See also [Alen Vrecko's more complete example](http://pastie.org/368348).
-
 ##### How can I inject an inner class?
 Salta doesn't support this.  However, you can inject a _nested_ class (sometimes called a "static inner class"):
 ```java
@@ -128,10 +88,10 @@ class Example {
   }
 }
 ```
-You can use a [TypeLiteral](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/TypeLiteral.html) to create the binding. `TypeLiteral` is a special class that allows you to specify a full parameterized type.
+You can use a [TypeToken](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/reflect/TypeToken.html) to create the binding. `TypeToken` is a special class that allows you to specify a full parameterized type.
 ```java
   @Override public void configure() {
-    bind(new TypeLiteral<List<String>>() {}).toInstance(new ArrayList<String>());
+    bind(new TypeToken<List<String>>() {}).toInstance(new ArrayList<String>());
   }
 ```
 
@@ -143,24 +103,7 @@ Alternately, you can use an @Provides method.
 ```
 
 ##### How can I inject optional parameters into a constructor?
-Neither constructors nor `@Provides` methods support optional injection. To work-around this, you can create an inner class that holds the optional value:
-```java
-class Car {
-  private final Engine engine;
-  private final AirConditioner airConditioner;
-
-  @Inject
-  public Car(Engine engine, AirConditionerHolder airConditionerHolder) {
-    this.engine = engine;
-    this.airConditioner = airConditionerHolder.value;
-  }
-
-  static class AirConditionerHolder {
-    @Inject(optional=true) AirConditioner value = new NoOpAirconditioner();
-  }
-}
-```
-This also allows for a default value for the optional parameter.
+Simply annotate the parameter with `@InjectionOptional`
 
 ##### How do I inject a method interceptor?
 In order to inject dependencies in an AOP `MethodInterceptor`, use `requestInjection()` alongside the standard `bindInterceptor()` call.
@@ -186,4 +129,4 @@ public class NotOnWeekendsModule extends AbstractModule {
 ```
 
 ##### How can I get other questions answered?
-Please post to the [google-guice](http://groups.google.com/group/google-guice) discussion group.
+Please post your question on [Stack Overflow](http://stackoverflow.com/)
