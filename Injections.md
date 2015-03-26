@@ -52,21 +52,28 @@ Avoid using field injection with `final` fields, which has [weak semantics](http
 
 
 #### Optional Injections
-Occasionally it's convenient to use a dependency when it exists and to fall back to a default when it doesn't. Method and field injections may be optional, which causes Salta to silently ignore them when the dependencies aren't available. To use optional injection, apply the `@Inject(optional=true)` annotation:
+Occasionally it's convenient to use a dependency when it exists and to fall back to a default when it doesn't. Method and field injections as well as method parameters and constructor parameters may be optional, which causes Salta to silently ignore them when the dependencies aren't available.To use optional injection, apply the `@InjectionOptional` annotation:
 ```java
 public class PayPalCreditCardProcessor implements CreditCardProcessor {
   private static final String SANDBOX_API_KEY = "development-use-only";
 
   private String apiKey = SANDBOX_API_KEY;
 
-  @Inject(optional=true)
+  @Inject
+  @InjectionOptional
   public void setApiKey(@Named("PayPal API key") String apiKey) {
     this.apiKey = apiKey;
+  }
+
+  PayPalCreditCardProcessor(
+    WebServiceClient client, 
+    @InjectOptional MailService mailService){
+    ...
   }
 ```
 Mixing optional injection and just-in-time bindings may yield surprising results. For example, the following field is always injected even when `Date` is not explicitly bound. This is because `Date` has a public no-arguments constructor that is eligible for just-in-time bindings.
 ```java
-  @Inject(optional=true) Date launchDate;
+  @Inject @InjectionOptional Date launchDate;
 ```
 
 
@@ -107,6 +114,8 @@ Static members will not be injected at instance-injection time. This API is not 
 
 ### Automatic Injection
 Salta automatically injects all of the following:
+
   * instances passed to `toInstance()` in a bind statement
   * provider instances passed to `toProvider()` in a bind statement
-The objects will be injected while the injector itself is being created. If they're needed to satisfy other startup injections, Salta will inject them before they're used.
+
+The objects will be injected as soon as they are required by dependencies. If a cyclic dependency is detected, an error is thrown

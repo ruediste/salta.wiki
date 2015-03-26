@@ -1,5 +1,5 @@
 ### Scopes
-By default, Salta returns a new instance each time it supplies a value. This behaviour is configurable via *scopes*. Scopes allow you to reuse instances. Salta contains only the `@Singleton` scope, which constructs a single instance for the lifetime of an application, and the default scope, which construct a new instance whenever an injection is performed. [[Custom scopes|CustomScopes]] can be written for other types of applications.
+By default, Salta returns a new instance each time it supplies a value. This behaviour is configurable via *scopes*. Scopes allow you to reuse instances. Salta contains only the `@Singleton` scope, which constructs a single instance for the lifetime of an application. [[Custom scopes|CustomScopes]] can be written for other types of applications.
 
 
 ### Applying Scopes
@@ -21,18 +21,35 @@ And by annotating `@Provides` methods:
     ...
   }
 ```
-If there's conflicting scopes on a type and in a `bind()` statement, the `bind()` statement's scope will be used. If a type is annotated with a scope that you don't want, bind it to `Scopes.NO_SCOPE`.
+If there's conflicting scopes on a type and in a `bind()` statement, the `bind()` statement's scope will be used. If a type is annotated with a scope that you don't want, bind it to `DefaultScope`.
 
 In linked bindings, scopes apply to the binding source, not the binding target. Suppose we have a class `Applebees` that implements both `Bar` and `Grill` interfaces. These bindings allow for *two* instances of that type, one for `Bar`s and another for `Grill`s:
 ```java
   bind(Bar.class).to(Applebees.class).in(Singleton.class);
   bind(Grill.class).to(Applebees.class).in(Singleton.class);
 ```
-This is because the scopes apply to the bound type (`Bar`, `Grill`), not the type that satisfies that binding (`Applebees`). To allow only a single instance to be created, use a `@Singleton` annotation on the declaration for that class. Or add another binding:
+This is because the scopes apply to the bound type (`Bar`, `Grill`), not the type that satisfies that binding (`Applebees`). To allow only a single instance to be created, use an `@Provides` method annotated with `@Singleton`:
 ```java
-  bind(Applebees.class).in(Singleton.class);
+Injector injector = Salta.createInjector(new AbstractModule() {
+
+	@Override
+	protected void configure() throws Exception {
+		bind(Applebees.class).in(Singleton.class);
+	}
+
+	@Provides
+	Bar bar(Applebees c) {
+		return c;
+	}
+
+	@Provides
+	Grill grill(Applebees c) {
+		return c;
+	}
+});
+assertSame(injector.getInstance(Bar.class),
+		injector.getInstance(Grill.class));
 ```
-This binding makes the other two `.in(Singleton.class)` clauses above unnecessary.
 
 The `in()` clause accepts either a scoping annotation like `RequestScoped.class` and also `Scope` instances like `ServletScopes.REQUEST`:
 ```java
@@ -57,19 +74,17 @@ Eager singletons reveal initialization problems sooner, and ensure end-users get
 .in(Scopes.SINGLETON) | eager        | lazy          |
 @Singleton            | eager\*     | lazy          |
 
-\* Salta will only eagerly build singletons for the types it knows about. These are the types mentioned in your modules, plus the transitive dependencies of those types.
+\* Salta will only eagerly build singletons for the types it knows about. These are the types mentioned in your modules.
 
 
 ### Choosing a scope
 If the object is *stateful*, the scoping should be obvious. Per-application is `@Singleton`, per-request is `@RequestScoped`, etc. If the object is *stateless* and *inexpensive to create*, scoping is unnecessary. Leave the binding unscoped and Salta will create new instances as they're required.
 
-Singletons are popular in Java applications but they don't provide much value, especially when dependency injection is involved. Although singletons save object creation (and later garbage collection), initialization of the singleton requires synchronization; getting a handle to the single initialized instance only requires reading a volatile. Singletons are most useful for:
+Singletons are popular in Java applications but they don't provide much value, especially when dependency injection is involved. Although singletons save object creation (and later garbage collection), initialization of the singleton requires synchronization; getting a handle to the single initialized instance only requires reading a field. Singletons are most useful for:
   * stateful objects, such as configuration or counters
   * objects that are expensive to construct or lookup
   * objects that tie up resources, such as a database connection pool.
 
 
 ### Scopes and Concurrency
-Classes annotated `@Singleton` and `@SessionScoped` *must be threadsafe*. Everything that's injected into these classes must also be threadsafe. [[Minimize mutability|MinimizeMutability]] to limit the amount of state that requires concurrency protection.
-
-`@RequestScoped` objects do not need to be threadsafe. It is usually an error for a `@Singleton` or `@SessionScoped` object to depend on an `@RequestScoped` one. Should you require an object in a narrower scope, inject a `Provider` of that object.
+Classes annotated `@Singleton` *must be threadsafe*. Everything that's injected into these classes must also be threadsafe. [[Minimize mutability|MinimizeMutability]] to limit the amount of state that requires concurrency protection.
