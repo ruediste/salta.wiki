@@ -19,7 +19,6 @@
 * [[Extending Salta|ExtendingSalta]]
   * [[InjectionPoint Specific Injections|InjectionPointSpecificInjections]]
   * [[Custom Injection Points|CustomInjectionPoints]]
-  * [[Custom Injections|CustomInjections]]
   * [[Custom Scopes|CustomScopes]]
 * Best Practices
   * [[Minimize mutability|MinimizeMutability]]
