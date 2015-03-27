@@ -66,8 +66,6 @@ public class Example {
   public Example(Thing.Factory factory) { ... }
 }
 ```
-See [[AssistedInject]], which can be used to remove the factory boilerplate.
-
 ##### How can I inject an inner class?
 Salta doesn't support this.  However, you can inject a _nested_ class (sometimes called a "static inner class"):
 ```java

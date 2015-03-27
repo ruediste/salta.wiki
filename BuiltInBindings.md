@@ -3,7 +3,7 @@ _More bindings that you can use_
 Alongside explicit and [[just-in-time bindings|JustInTimeBindings]] additional bindings are automatically included in the injector. Only the injector can create these bindings and attempting to bind them yourself is an error. 
 
 ### Loggers
-Salta has a built-in support for `java.util.logging.Logger`, intended to save some boilerplate. The binding automatically sets the logger's name to the name of the class into which the Logger is being injected. To enable it, invoke `binder().addLoggerConstructionRule()` once from your modules. Then you can inject logger like any other dependency:
+Salta has a built-in support for `java.util.logging.Logger`, intended to save some boilerplate. The binding automatically sets the logger's name to the name of the class into which the Logger is being injected. To enable it, invoke `bindCreationRule(new JreLoggerCreationRule())` from one of your modules. Then you can inject logger like any other dependency:
 ```java
 @Singleton
 public class ConsoleTransactionLog implements TransactionLog {
