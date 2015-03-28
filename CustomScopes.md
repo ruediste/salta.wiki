@@ -1,5 +1,4 @@
 ### Custom Scopes
-It is generally recommended that users **do not** write their own custom scopes — the built-in scopes should be sufficient for most applications. If you're writing a web application, the `ServletModule` provides simple, well tested scope implementations for HTTP requests and HTTP sessions. 
 
 Creating custom scopes is a multistep process:
   1. Define a scoping annotation
@@ -15,69 +14,59 @@ import static java.lang.annotation.ElementType.TYPE;
 import java.lang.annotation.Retention;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 import java.lang.annotation.Target;
+import javax.inject.Scope;
 
-@Target({ TYPE, METHOD }) @Retention(RUNTIME) @ScopeAnnotation
+@Target({ TYPE, METHOD }) @Retention(RUNTIME) @Scope
 public @interface BatchScoped {}
 ```
-**Tip:** If your scope represents a request or session (such as for SOAP requests), consider using the `RequestScoped` and `SessionScoped` annotations from Salta's servlet extension. Otherwise, you may import the wrong annotation by mistake. That problem can be quite frustrating to debug.
 
 #### Implementing Scope
-The scope interface ensures there's at most one type instance for each scope instance. `SimpleScope` is a decent starting point for a per-thread implementation. Copy this class into your project and tweak it to suit your needs.
+To avoid the need to write bytecode generation code, we will implement a `ScopeHandler` and wrap it in a `ScopeImpl` to get a `Scope`. `SimpleScopeHandler` is a decent starting point for a per-thread scope implementation. Copy this class into your project and tweak it to suit your needs.
 ```java
 import static com.google.common.base.Preconditions.checkState;
-import com.google.common.collect.Maps;
-import com.google.inject.Key;
-import com.google.inject.OutOfScopeException;
-import com.google.inject.Provider;
-import com.google.inject.Scope;
 import java.util.Map;
+import java.util.function.Supplier;
+import com.github.ruediste.salta.core.Binding;
+import com.github.ruediste.salta.core.CoreDependencyKey;
+import com.github.ruediste.salta.standard.ScopeImpl.ScopeHandler;
+import com.google.common.collect.Maps;
 
 /**
  * Scopes a single execution of a block of code. Apply this scope with a
- * try/finally block: <pre><code>
- *
- *   scope.enter();
+ * try/finally block:
+ * 
+ * <pre>
+ * <code>
+ * 
+ *   scopeHandler.enter();
  *   try {
- *     // explicitly seed some seed objects...
- *     scope.seed(Key.get(SomeObject.class), someObject);
  *     // create and access scoped objects
  *   } finally {
- *     scope.exit();
+ *     scopeHandler.exit();
  *   }
- * </code></pre>
+ * </code>
+ * </pre>
  *
- * The scope can be initialized with one or more seed values by calling
- * <code>seed(key, value)</code> before the injector will be called upon to
- * provide for this key. A typical use is for a servlet filter to enter/exit the
- * scope, representing a Request Scope, and seed HttpServletRequest and
- * HttpServletResponse.  For each key inserted with seed(), you must include a
- * corresponding binding:
- *  <pre><code>
- *   bind(key)
- *       .toProvider(SimpleScope.&lt;KeyClass&gt;seededKeyProvider())
- *       .in(ScopeAnnotation.class);
- * </code></pre>
- *
+ * Register it with
+ * 
+ * <pre>
+ * <code>
+ * bindScope(MyCustomScopeAnnotation.class, new ScopeImpl(scopeHandler));
+ * </code>
+ * </pre>
+ * 
  * @author Jesse Wilson
  * @author Fedor Karpelevitch
+ * @author Ruedi Steinmann
  */
-public class SimpleScope implements Scope {
+public class SimpleScopeHandler implements ScopeHandler {
 
-  private static final Provider<Object> SEEDED_KEY_PROVIDER =
-      new Provider<Object>() {
-        public Object get() {
-          throw new IllegalStateException("If you got here then it means that" +
-              " your code asked for scoped object which should have been" +
-              " explicitly seeded in this scope by calling" +
-              " SimpleScope.seed(), but was not.");
-        }
-      };
-  private final ThreadLocal<Map<Key<?>, Object>> values
-      = new ThreadLocal<Map<Key<?>, Object>>();
+  private final ThreadLocal<Map<Binding, Object>> values = new ThreadLocal<>();
 
   public void enter() {
-    checkState(values.get() == null, "A scoping block is already in progress");
-    values.set(Maps.<Key<?>, Object>newHashMap());
+    checkState(values.get() == null,
+        "A scoping block is already in progress");
+    values.set(Maps.newHashMap());
   }
 
   public void exit() {
@@ -85,59 +74,32 @@ public class SimpleScope implements Scope {
     values.remove();
   }
 
-  public <T> void seed(Key<T> key, T value) {
-    Map<Key<?>, Object> scopedObjects = getScopedObjectMap(key);
-    checkState(!scopedObjects.containsKey(key), "A value for the key %s was " +
-        "already seeded in this scope. Old value: %s New value: %s", key,
-        scopedObjects.get(key), value);
-    scopedObjects.put(key, value);
-  }
+  @Override
+  public Supplier<Object> scope(Supplier<Object> supplier, Binding binding,
+      CoreDependencyKey<?> requestedKey) {
 
-  public <T> void seed(Class<T> clazz, T value) {
-    seed(Key.get(clazz), value);
-  }
-
-  public <T> Provider<T> scope(final Key<T> key, final Provider<T> unscoped) {
-    return new Provider<T>() {
-      public T get() {
-        Map<Key<?>, Object> scopedObjects = getScopedObjectMap(key);
-
-        @SuppressWarnings("unchecked")
-        T current = (T) scopedObjects.get(key);
-        if (current == null && !scopedObjects.containsKey(key)) {
-          current = unscoped.get();
-
-          // don't remember proxies; these exist only to serve circular dependencies
-          if (Scopes.isCircularProxy(current)) {
-            return current;
-          }
-
-          scopedObjects.put(key, current);
-        }
+    return () -> {
+      Map<Binding, Object> scopedObjects = getScopedObjectMap(requestedKey);
+      if (!scopedObjects.containsKey(binding)) {
+        Object current = supplier.get();
+        scopedObjects.put(binding, current);
         return current;
-      }
+      } else
+        return scopedObjects.get(binding);
+
     };
   }
 
-  private <T> Map<Key<?>, Object> getScopedObjectMap(Key<T> key) {
-    Map<Key<?>, Object> scopedObjects = values.get();
+  private Map<Binding, Object> getScopedObjectMap(
+      CoreDependencyKey<?> requestedKey) {
+    Map<Binding, Object> scopedObjects = values.get();
     if (scopedObjects == null) {
-      throw new OutOfScopeException("Cannot access " + key
+      throw new RuntimeException("Cannot access " + requestedKey
           + " outside of a scoping block");
     }
     return scopedObjects;
   }
 
-  /**
-   * Returns a provider that always throws exception complaining that the object
-   * in question must be seeded before it can be injected.
-   *
-   * @return typed provider
-   */
-  @SuppressWarnings({"unchecked"})
-  public static <T> Provider<T> seededKeyProvider() {
-    return (Provider<T>) SEEDED_KEY_PROVIDER;
-  }
 }
 ```
 
@@ -146,38 +108,35 @@ You must attach your scoping annotation to the corresponding scope implementatio
 ```java
 public class BatchScopeModule extends AbstractModule {
   public void configure() {
-    SimpleScope batchScope = new SimpleScope();
+    SimpleScopeHandler handler = new SimpleScopeHandler();
 
-    // tell Salta about the scope
-    bindScope(BatchScoped.class, batchScope);
+    // tell Salta about the scope handler
+    bindScope(BatchScoped.class, new ScopeImpl(handler));
 
     // make our scope instance injectable
-    bind(SimpleScope.class)
-        .annotatedWith(Names.named("batchScope"))
-        .toInstance(batchScope);
+    bind(SimpleScopeHandler.class)
+      .named("batchScopeHandler")
+      .toInstance(handler);
   }
 }
 ```
 
 #### Triggering the Scope
-`SimpleScope` requires that you manually enter and exit the scope. Usually this lives in some low-level infrastructure code, like a filter or interceptor. Be sure to call `exit()` in a `finally` clause, otherwise the scope will be left open when an exception is thrown.
+`SimpleScopeHandler` requires that you manually enter and exit the scope. Usually this lives in some low-level infrastructure code, like a filter or interceptor. Be sure to call `exit()` in a `finally` clause, otherwise the scope will be left open when an exception is thrown.
 ```java
-  @Inject @Named("batchScope") SimpleScope scope;
+  @Inject @Named("batchScopeHandler") SimpleScopeHandler scopeHandler;
 
   /**
    * Runs {@code runnable} in batch scope.
    */
   public void scopeRunnable(Runnable runnable) {
-    scope.enter();
+    scopeHandler.enter();
     try {
-      // explicitly seed some seed objects...
-      scope.seed(Key.get(SomeObject.class), someObject);
-
       // create and access scoped objects
       runnable.run();
 
     } finally {
-      scope.exit();
+      scopeHandler.exit();
     }
   }
 ```
