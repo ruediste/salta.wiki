@@ -39,7 +39,7 @@ The standard module contains common code to implement a guice-like dependency in
 
 Care has been taken not to include any API components typically used directly by an application. Providing the API is the responsibility of the API modules.
 
- * **Standard Instance Creation:** The standard module splits instance creation into the following steps: instantiation, members injection, initialization, enhancement, scoping. Each of these aspects can be configured using rules or factories in the *StandardInjectorConfiguration**. This allows for a very fine grained customization of each of these aspects.
+ * **Standard Instance Construction:** The standard module splits instance construction into the following steps: instantiation, members injection, initialization and enhancement. Each of these aspects can be configured using rules or factories in the `StandardInjectorConfiguration`. This allows for a very fine grained customization of each of these aspects.
 
  * **Modules:** Modules group bindings and configuration options together. They are used to configure salta.
  

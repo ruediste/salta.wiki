@@ -20,6 +20,13 @@
   * [[InjectionPoint Specific Injections|InjectionPointSpecificInjections]]
   * [[Custom Injection Points|CustomInjectionPoints]]
   * [[Custom Scopes|CustomScopes]]
+* Internals
+  * [[Recipes and Compilation|RecipesAndCompilation]]
+  * [[Instance Creation|InstanceCreation]]
+  * [[Injection Points|InjectionPoints]]
+  * [[Class Loading|ClassLoading]]
+  * [[Optional AOP|OptionalAOP]]
+  * [[Spring Comparison|SpringComparison]]
 * Best Practices
   * [[Minimize mutability|MinimizeMutability]]
   * [[Inject only direct dependencies|InjectOnlyDirectDependencies]]
@@ -30,13 +37,6 @@
   * [[Be careful about I/O in Providers|BeCarefulAboutIoInProviders]]
   * [[Avoid conditional logic in modules|AvoidConditionalLogicInModules]]
   * [[Keep constructors as hidden as possible|KeepConstructorsHidden]]
-* Internals
-  * [[Bootstrap|Bootstrap]]
-  * [[Binding Resolution|BindingResolution]]
-  * [[Injection Points|InjectionPoints]]
-  * [[Class Loading|ClassLoading]]
-  * [[Optional AOP|OptionalAOP]]
-  * [[Spring Comparison|SpringComparison]]
 * Community
   * [[External Documentation|ExternalDocumentation]]
   * [[Apps that use Salta|AppsThatUseSalta]]
