@@ -12,7 +12,7 @@ The very first step is to add Salta to your classpath. If you are using maven, a
         <version>0.1</version>
     </dependency>
 
-Otherwise, you can download it from TODO
+Otherwise, you can download it from [The Central Repository](http://search.maven.org/#search%7Cga%7C1%7Csalta)
 
 To illustrate, we'll start the `BillingService` class that accepts its dependent interfaces `CreditCardProcessor` and `TransactionLog` in its constructor. To make it explicit that the `BillingService` constructor is invoked by Salta, we add the `@Inject` annotation:
 ```java
