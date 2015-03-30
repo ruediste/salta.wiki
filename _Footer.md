@@ -1,0 +1,1 @@
+The Salta wiki. It was copied from the [Guice Wiki](https://github.com/google/guice/wiki) and adapted to Salta.
