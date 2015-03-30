@@ -1,15 +1,15 @@
 _Intercepting methods with Salta_
-### WORK IN PROGRESS
-Salta has been designed to support AOP, but the API first has to be brushed and tested.
 
 ### Aspect Oriented Programming
 To compliment dependency injection, Salta supports *method interception*. This feature enables you to write code that is executed each time a _matching_ method is invoked. It's suited for cross cutting concerns ("aspects"), such as transactions, security and logging. Because interceptors divide a problem into aspects rather than objects, their use is called Aspect Oriented Programming (AOP).
 
-Most developers won't write method interceptors directly; but they may see their use in integration libraries like [Warp Persist](http://www.wideplay.com/guicewebextensions2). Those that do will need to select the matching methods, create an interceptor, and configure it all in a module.
+Salta does not attempt to replace a full fledged AOP framework like [aspectj](https://eclipse.org/aspectj/). But the provided AOP support is simple and sufficient in many cases.
 
-[Matcher](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/matcher/Matcher.html) is a simple interface that either accepts or rejects a value. For Salta AOP, you need two matchers: one that defines which classes participate, and another for the methods of those classes. To make this easy, there's [factory class](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/matcher/Matchers.html) to satisfy the common scenarios. 
+To implement an aspect, you will need to select the matching methods, create an interceptor, and configure it in a module.
 
-[MethodInterceptors](http://aopalliance.sourceforge.net/doc/org/aopalliance/intercept/MethodInterceptor.html) are executed whenever a matching method is invoked. They have the opportunity to inspect the call: the method, its arguments, and the receiving instance. They can perform their cross-cutting logic and then delegate to the underlying method. Finally, they may inspect the return value or exception and return. Since interceptors may be applied to many methods and will receive many calls, their implementation should be efficient and unintrusive.
+Matcher is a simple interface that either accepts or rejects a value. For Salta AOP, you need two matchers: one that defines which classes participate, and another for the methods of those classes. To make this easy, there's factory class to satisfy the common scenarios. 
+
+MethodInterceptors are executed whenever a matching method is invoked. They have the opportunity to inspect the call: the method, its arguments, and the receiving instance. They can perform their cross-cutting logic and then delegate to the underlying method. Finally, they may inspect the return value or exception and return. Since interceptors may be applied to many methods and will receive many calls, their implementation should be efficient and unintrusive.
 
 ### Example: Forbidding method calls on weekends
 To illustrate how method interceptors work with Salta, we'll forbid calls to our pizza billing system on weekends. The delivery guys only work Monday thru Friday so we'll prevent pizza from being ordered when it can't be delivered! This example is structurally similar to use of AOP for authorization.
@@ -29,16 +29,19 @@ public class RealBillingService implements BillingService {
   }
 }
 ```
-Next, we define the interceptor by implementing the `org.aopalliance.intercept.MethodInterceptor` interface. When we need to call through to the underlying method, we do so by calling `invocation.proceed()`:
+Next, we define the interceptor by implementing the `com.github.ruediste.salta.standard.binder.SaltaMethodInterceptor` interface. When we need to call through to the underlying method, we do so by calling `proxy.invoke()`:
 ```java
-public class WeekendBlocker implements MethodInterceptor {
-  public Object invoke(MethodInvocation invocation) throws Throwable {
+private class WeekendBlocker implements SaltaMethodInterceptor {
+  @Override
+  public Object intercept(Object delegate, Method method, Object[] args,
+      MethodProxy proxy) throws Throwable {
     Calendar today = new GregorianCalendar();
-    if (today.getDisplayName(DAY_OF_WEEK, LONG, ENGLISH).startsWith("S")) {
-      throw new IllegalStateException(
-          invocation.getMethod().getName() + " not allowed on weekends!");
+    if (today.getDisplayName(Calendar.DAY_OF_WEEK, Calendar.LONG,
+        Locale.ENGLISH).startsWith("S")) {
+      throw new IllegalStateException(method.getName()
+          + " not allowed on weekends!");
     }
-    return invocation.proceed();
+    return proxy.invoke(delegate, args);
   }
 }
 ```
@@ -51,25 +54,23 @@ public class NotOnWeekendsModule extends AbstractModule {
   }
 }
 ```
+
 Putting it all together, (and waiting until Saturday), we see the method is intercepted and our order is rejected:
 ```java
-Exception in thread "main" java.lang.IllegalStateException: chargeOrder not allowed on weekends!
-	at com.publicobject.pizza.WeekendBlocker.invoke(WeekendBlocker.java:65)
-	at com.google.inject.internal.InterceptorStackCallback.intercept(...)
-	at com.publicobject.pizza.RealBillingService$$EnhancerBySalta$$49ed77ce.chargeOrder(<generated>)
-	at com.publicobject.pizza.WeekendExample.main(WeekendExample.java:47)
+java.lang.IllegalStateException: chargeOrder not allowed on weekends!
+  at com.github.ruediste.salta.jsr330.wikiChecks.AopTest$WeekendBlocker.intercept(AopTest.java:40)
+  at com.github.ruediste.salta.standard.binder.StandardBinder$1$5.intercept(StandardBinder.java:362)
+  at com.github.ruediste.salta.jsr330.wikiChecks.AopTest$RealBillingService$$EnhancerByCGLIB$$304f242a.chargeOrder(<generated>)
 ```
 
 ### Limitations
-Behind the scenes, method interception is implemented by generating bytecode at runtime. Salta dynamically creates a subclass that applies interceptors by overriding methods. If you are on a platform that doesn't support bytecode generation (such as Android), you should use [[Salta without AOP support|OptionalAOP]].
+Behind the scenes, method interception is implemented by generating bytecode at runtime. Salta dynamically creates a proxy that applies interceptors by overriding methods.
 
 This approach imposes limits on what classes and methods can be intercepted:
   * Classes must be public or package-private.
   * Classes must be non-final
   * Methods must be public, package-private or protected
   * Methods must be non-final
-  * Instances must be created by Salta by an `@Inject`-annotated or no-argument constructor
-It is not possible to use method interception on instances that aren't constructed by Salta.
 
 ### Injecting Interceptors
 If you need to inject dependencies into an interceptor, use the `requestInjection` API.
@@ -94,6 +95,3 @@ public class NotOnWeekendsModule extends AbstractModule {
 }
 ```
 Use caution when injecting interceptors. If your interceptor calls a method that it itself is intercepting, you may receive a `StackOverflowException` due to unending recursion.
-
-### AOP Alliance
-The method interceptor API implemented by Salta is a part of a public specification called [AOP Alliance](http://aopalliance.sourceforge.net/). This makes it possible to use the same interceptors across a variety of frameworks.
