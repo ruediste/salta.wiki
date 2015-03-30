@@ -23,10 +23,6 @@
 * Internals
   * [[Recipes and Compilation|RecipesAndCompilation]]
   * [[Instance Creation|InstanceCreation]]
-  * [[Injection Points|InjectionPoints]]
-  * [[Class Loading|ClassLoading]]
-  * [[Optional AOP|OptionalAOP]]
-  * [[Spring Comparison|SpringComparison]]
 * Best Practices
   * [[Minimize mutability|MinimizeMutability]]
   * [[Inject only direct dependencies|InjectOnlyDirectDependencies]]
