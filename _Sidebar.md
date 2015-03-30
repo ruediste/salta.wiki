@@ -1,4 +1,4 @@
-* [[Motivation|Motivation]]
+* [[Why Dependency Injection?|WhyDependencyInjection]]
 * [[Getting Started|GettingStarted]]
 * [[Bindings|Bindings]]
   * [[Linked Bindings|LinkedBindings]]
