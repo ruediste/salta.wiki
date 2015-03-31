@@ -1,18 +1,26 @@
 _How to start doing dependency injection with Salta._
 ### Getting Started
-With dependency injection, objects accept dependencies in their constructors. To construct an object, you first build its dependencies. But to build each dependency, you need _its_ dependencies, and so on. So when you build an object, you really need to build an *object graph*. 
 
-Building object graphs by hand is labour intensive, error prone, and makes testing difficult. Instead, Salta can build the object graph for you. But first, Salta needs to be configured to build the graph exactly as you want it.
+Salta comes with two APIs:
 
-The very first step is to add Salta to your classpath. If you are using maven, add
-
+* **JSR330 API**: Salta's own API is based on the standard `javax.inject` annotations, complemented with a Guice-like configuration API. Since this API minimizes the number of classes added to your classpath, it is recommended for new projects. This Wiki assumes you are using this API. Maven Dependency:
+    ```xml
     <dependency>
         <groupId>com.github.ruediste.salta</groupId>
         <artifactId>salta-jsr330</artifactId>
         <version>0.1</version>
     </dependency>
+    ```
+* **Guice API**: Salta's implementation of the Guice API. We tried hard to make it a drop-in replacement for Guice. However, Salta is very different from Guice internally, thus the SPI is not provided. Use this to migrate existing projects. Mave Dependency:
+    ```xml
+    <dependency>
+        <groupId>com.github.ruediste.salta</groupId>
+        <artifactId>salta-guice</artifactId>
+        <version>0.1</version>
+    </dependency>
+    ```
 
-Otherwise, you can download it from [The Central Repository](http://search.maven.org/#search%7Cga%7C1%7Csalta)
+You can download the artifacts without using maven from [The Central Repository](http://search.maven.org/#search%7Cga%7C1%7Csalta)
 
 To illustrate, we'll start the `BillingService` class that accepts its dependent interfaces `CreditCardProcessor` and `TransactionLog` in its constructor. To make it explicit that the `BillingService` constructor is invoked by Salta, we add the `@Inject` annotation:
 ```java
