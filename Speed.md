@@ -179,3 +179,54 @@ The dependencies are injected using constructors, methods or fields. Also, the v
 
 
 # Results for depth 4:
+
+|               Label|          Visibility|           Injection|             Speedup|
+|----|----|----|----|
+|        Startup.bind|             PACKAGE|         CONSTRUCTOR|                1.59|
+|        Startup.bind|             PACKAGE|               FIELD|                1.37|
+|        Startup.bind|             PACKAGE|              METHOD|                1.55|
+|        Startup.bind|             PRIVATE|         CONSTRUCTOR|                1.55|
+|        Startup.bind|             PRIVATE|               FIELD|                1.33|
+|        Startup.bind|             PRIVATE|              METHOD|                1.43|
+|        Startup.bind|           PROTECTED|         CONSTRUCTOR|                1.60|
+|        Startup.bind|           PROTECTED|               FIELD|                1.39|
+|        Startup.bind|           PROTECTED|              METHOD|                1.46|
+|        Startup.bind|              PUBLIC|         CONSTRUCTOR|                1.71|
+|        Startup.bind|              PUBLIC|               FIELD|                1.58|
+|        Startup.bind|              PUBLIC|              METHOD|                1.68|
+|         Startup.jit|             PACKAGE|         CONSTRUCTOR|                1.61|
+|         Startup.jit|             PACKAGE|               FIELD|                1.32|
+|         Startup.jit|             PACKAGE|              METHOD|                1.45|
+|         Startup.jit|             PRIVATE|         CONSTRUCTOR|                1.56|
+|         Startup.jit|             PRIVATE|               FIELD|                1.35|
+|         Startup.jit|             PRIVATE|              METHOD|                1.32|
+|         Startup.jit|           PROTECTED|         CONSTRUCTOR|                1.57|
+|         Startup.jit|           PROTECTED|               FIELD|                1.24|
+|         Startup.jit|           PROTECTED|              METHOD|                1.24|
+|         Startup.jit|              PUBLIC|         CONSTRUCTOR|                1.65|
+|         Startup.jit|              PUBLIC|               FIELD|                1.56|
+|         Startup.jit|              PUBLIC|              METHOD|                1.79|
+|     Throughput.bind|             PACKAGE|         CONSTRUCTOR|                4.03|
+|     Throughput.bind|             PACKAGE|               FIELD|                3.06|
+|     Throughput.bind|             PACKAGE|              METHOD|                2.53|
+|     Throughput.bind|             PRIVATE|         CONSTRUCTOR|                4.35|
+|     Throughput.bind|             PRIVATE|               FIELD|                3.02|
+|     Throughput.bind|             PRIVATE|              METHOD|                3.61|
+|     Throughput.bind|           PROTECTED|         CONSTRUCTOR|                4.31|
+|     Throughput.bind|           PROTECTED|               FIELD|                3.70|
+|     Throughput.bind|           PROTECTED|              METHOD|                5.15|
+|     Throughput.bind|              PUBLIC|         CONSTRUCTOR|                9.36|
+|     Throughput.bind|              PUBLIC|               FIELD|                5.33|
+|     Throughput.bind|              PUBLIC|              METHOD|                4.09|
+|      Throughput.jit|             PACKAGE|         CONSTRUCTOR|                4.04|
+|      Throughput.jit|             PACKAGE|               FIELD|                3.77|
+|      Throughput.jit|             PACKAGE|              METHOD|                3.70|
+|      Throughput.jit|             PRIVATE|         CONSTRUCTOR|                3.44|
+|      Throughput.jit|             PRIVATE|               FIELD|                3.94|
+|      Throughput.jit|             PRIVATE|              METHOD|                4.30|
+|      Throughput.jit|           PROTECTED|         CONSTRUCTOR|                4.09|
+|      Throughput.jit|           PROTECTED|               FIELD|                3.62|
+|      Throughput.jit|           PROTECTED|              METHOD|                4.86|
+|      Throughput.jit|              PUBLIC|         CONSTRUCTOR|               15.12|
+|      Throughput.jit|              PUBLIC|               FIELD|                5.47|
+|      Throughput.jit|              PUBLIC|              METHOD|                4.61|
