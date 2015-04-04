@@ -1,5 +1,5 @@
 ## Speed
-Salta uses bytecode generation to speed up instantiation. Expect a 5x to 10x speedup over Guice.
+Salta uses bytecode generation to speed up instantiation. Expect a 10x to 30x speedup over Guice for common cases.
 
 ### Bechmark Results
 We use different workloads to test the performance of Salta and compare it to Guice. Code generation is used to create large class graphs. All benchmarks are executed on a 
