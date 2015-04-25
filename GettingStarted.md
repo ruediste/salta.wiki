@@ -4,6 +4,7 @@ _How to start doing dependency injection with Salta._
 Salta comes with two APIs:
 
 * **JSR330 API**: Salta's own API is based on the standard `javax.inject` annotations, complemented with a Guice-like configuration API. Since this API minimizes the number of classes added to your classpath, it is recommended for new projects. This Wiki assumes you are using this API. Maven Dependency:
+
     ```xml
     <dependency>
         <groupId>com.github.ruediste.salta</groupId>
@@ -12,6 +13,7 @@ Salta comes with two APIs:
     </dependency>
     ```
 * **Guice API**: Salta's implementation of the Guice API. We tried hard to make it a drop-in replacement for Guice. However, Salta is very different from Guice internally, thus the SPI is not provided. Use this to migrate existing projects. Mave Dependency:
+
     ```xml
     <dependency>
         <groupId>com.github.ruediste.salta</groupId>
