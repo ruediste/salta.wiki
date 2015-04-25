@@ -23,6 +23,7 @@
 * Internals
   * [[Recipes and Compilation|RecipesAndCompilation]]
   * [[Instance Creation|InstanceCreation]]
+  * [[Creating Releases | CreatingReleases]]
 * Best Practices
   * [[Minimize mutability|MinimizeMutability]]
   * [[Inject only direct dependencies|InjectOnlyDirectDependencies]]
