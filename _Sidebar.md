@@ -1,3 +1,4 @@
+* [[Home]]
 * [[Why Dependency Injection?|WhyDependencyInjection]]
 * [[Getting Started|GettingStarted]]
 * [[Bindings|Bindings]]
