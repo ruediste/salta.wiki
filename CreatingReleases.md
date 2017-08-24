@@ -18,11 +18,11 @@ To build a release, first the `~/.m2/settings.xml` file has to be set up using t
 	
 Then a release can be perfomed with
 
-	mvn release:clean release:prepare
+	mvn  -DskipTests -Darguments=-DskipTests release:clean release:prepare
 	
 by answering the prompts for versions and tags, followed by
 	
-	mvn release:perform
+	mvn  -DskipTests -Darguments=-DskipTests release:perform
 
 Finally, put the release to the central repository by
 
