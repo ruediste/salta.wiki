@@ -24,10 +24,5 @@ by answering the prompts for versions and tags, followed by
 	
 	mvn  -DskipTests -Darguments=-DskipTests release:perform
 
-Finally, put the release to the central repository by
-
-	...
-	cd target/checkout
-	mvn nexus-staging:release -P release
 
 Last but not least, do not forget to bump the versions in the examples in this file.
